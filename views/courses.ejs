@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Courses</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include("partials/navbar") %>
+
+<div class="container">
+  <h1>All Courses</h1>
+
+  <div class="card-container">
+    <% courses.forEach(course => { %>
+      <div class="card">
+        <h3><%= course.name %></h3>
+        <p><b>Duration:</b> <%= course.duration %></p>
+        <p><b>Fees:</b> ₹<%= course.fees %></p>
+        <a href="/course/<%= course.id %>" class="btn">View Details</a>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+</body>
+</html>
